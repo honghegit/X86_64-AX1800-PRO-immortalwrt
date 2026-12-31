@@ -279,7 +279,28 @@ jobs:
         run: |
           cd ./wrt/
 
-          make -j$(nproc) || make -j$(nproc) V=s
+          make -j$(nproc) > /tmp/build1.log 2>&1 || make -j$(nproc) V=s > /tmp/build2.log 2>&1
+          tail -n 30 /tmp/build2.log 2>/dev/null || tail -n 30 /tmp/build1.log
+
+      - name: Publish Build Error Log
+        if: ${{ failure() && env.WRT_TEST != 'true' }}
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          {
+            echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "=== build1 errors ==="
+            grep -nE "error:|Error [0-9]|ERROR:|undefined reference|No such file" /tmp/build1.log 2>/dev/null | tail -n 80 || true
+            echo "=== build2 errors ==="
+            grep -nE "error:|Error [0-9]|ERROR:|undefined reference|No such file" /tmp/build2.log 2>/dev/null | tail -n 120 || true
+            echo "=== tail build2 ==="
+            tail -n 120 /tmp/build2.log 2>/dev/null || tail -n 120 /tmp/build1.log 2>/dev/null || true
+          } > ci-error.log
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B ci-logs
+          git add ci-error.log
+          git commit -m "ci: build error log for run $GITHUB_RUN_ID [skip ci]" || true
+          git push -f origin ci-logs || true
 
 # ========== 以下新增文件整理步骤 (启用取消2个“##”)========== #
       ##- name: Organize Files
