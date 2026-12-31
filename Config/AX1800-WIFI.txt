@@ -24,8 +24,7 @@ CONFIG_PACKAGE_luci-app-ssr-plus_INCLUDE_NONE_V2RAY=y
 CONFIG_PACKAGE_luci-app-openclash=y
 CONFIG_LUCI_APP_OPENCLASH_INCLUDE_CORE=y
 
-# honk eBPF proxy: kernel BTF + TC-BPF modules
-CONFIG_PACKAGE_honk-core=y
+# honk eBPF proxy support (no honk-core in image; kernel BTF + TC-BPF modules kept so honk-core can be installed later)
 CONFIG_PACKAGE_kmod-sched-core=y
 CONFIG_PACKAGE_kmod-sched-bpf=y
 CONFIG_PACKAGE_kmod-tun=y
