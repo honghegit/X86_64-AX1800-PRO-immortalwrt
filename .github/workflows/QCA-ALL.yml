@@ -3,6 +3,15 @@ name: QCA-ALL
 
 #CI计划
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Config/AX1800-WIFI.txt'
+      - 'Scripts/**'
+      - 'Package/**'
+      - '.github/workflows/QCA-ALL.yml'
+      - '.github/workflows/WRT-CORE.yml'
   #自动编译：当Auto-Clean运行完成后
   workflow_run:
     workflows: ["Auto-Clean"]
@@ -33,7 +42,7 @@ jobs:
       #max-parallel: 3
       matrix:
         #CONFIG: [IPQ60XX-WIFI-YES, IPQ60XX-WIFI-NO, IPQ807X-WIFI-YES, IPQ807X-WIFI-NO]
-        CONFIG: [IPQ60XX-WIFI-YES]
+        CONFIG: [AX1800-WIFI]
         SOURCE: [VIKINGYFY/immortalwrt]
         BRANCH: [main]
 
@@ -51,7 +60,7 @@ jobs:
       #默认WIFI密码
       WRT_WORD: 12345678
       #默认地址
-      WRT_IP: 192.168.10.1
+      WRT_IP: 192.168.2.1
       #默认密码，仅作提示，修改无用
       WRT_PW: 无
       #源码链接

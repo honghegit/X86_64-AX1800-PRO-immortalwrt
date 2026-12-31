@@ -1,0 +1,39 @@
+# Xiaomi AX1800 (IPQ6000, 1GB RAM, 256MB NAND) - WiFi enabled
+# LAN 192.168.2.1 / WAN DHCP (set in QCA-ALL workflow inputs)
+CONFIG_TARGET_qualcommax=y
+CONFIG_TARGET_qualcommax_ipq60xx=y
+CONFIG_TARGET_qualcommax_ipq60xx_DEVICE_xiaomi_ax1800=y
+
+# WiFi (ath11k + board data)
+CONFIG_PACKAGE_ipq-wifi-xiaomi_ax1800=y
+CONFIG_PACKAGE_kmod-ath11k=y
+
+# LuCI
+CONFIG_PACKAGE_luci=y
+CONFIG_LUCI_LANG_zh_Hans=y
+
+# ZeroTier
+CONFIG_PACKAGE_zerotier=y
+CONFIG_PACKAGE_luci-app-zerotier=y
+
+# ShadowsocksR Plus+
+CONFIG_PACKAGE_luci-app-ssr-plus=y
+CONFIG_PACKAGE_luci-app-ssr-plus_INCLUDE_NONE_V2RAY=y
+
+# OpenClash + bundled Meta (mihomo) core
+CONFIG_PACKAGE_luci-app-openclash=y
+CONFIG_LUCI_APP_OPENCLASH_INCLUDE_CORE=y
+
+# honk eBPF proxy: kernel BTF + TC-BPF modules
+CONFIG_PACKAGE_honk-core=y
+CONFIG_PACKAGE_kmod-sched-core=y
+CONFIG_PACKAGE_kmod-sched-bpf=y
+CONFIG_PACKAGE_kmod-tun=y
+CONFIG_KERNEL_DEBUG_INFO=y
+CONFIG_KERNEL_DEBUG_INFO_BTF=y
+CONFIG_KERNEL_DEBUG_INFO_REDUCED=n
+
+# DDNS
+CONFIG_PACKAGE_luci-app-ddns=y
+CONFIG_PACKAGE_ddns-scripts=y
+CONFIG_PACKAGE_ddns-scripts-services=y
