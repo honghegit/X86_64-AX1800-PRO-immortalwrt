@@ -267,6 +267,7 @@ jobs:
 
           # python3 3.14 needs libffi headers when building _ctypes
           sed -i 's/PKG_BUILD_DEPENDS:=bluez/PKG_BUILD_DEPENDS:=bluez libffi/' feeds/packages/lang/python/python3/Makefile
+          sed -i 's/^PKG_BUILD_DEPENDS:=/PKG_BUILD_DEPENDS:=libffi /' feeds/packages/lang/python/python3/Makefile
           sed -i 's/DEPENDS:=+libpython3$/DEPENDS:=+libpython3 +libffi/' feeds/packages/lang/python/python3/Makefile
           sed -i 's/+python3-base +libbz2 +zlib +libzstd/+python3-base +libbz2 +zlib +libzstd +libffi/' feeds/packages/lang/python/python3/Makefile
 
@@ -293,6 +294,10 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           {
             echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "=== config libffi ==="
+            grep -n -i libffi ./wrt/.config 2>/dev/null || true
+            echo "=== python3 makefile libffi ==="
+            grep -n -iE "libffi|DEPENDS" ./wrt/feeds/packages/lang/python/python3/Makefile 2>/dev/null | head -20 || true
             echo "=== libffi prebuild tail ==="
             tail -n 80 /tmp/libffi.log 2>/dev/null || true
             echo "=== build1 errors ==="
