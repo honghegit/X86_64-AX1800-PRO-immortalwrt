@@ -281,7 +281,7 @@ jobs:
         if: env.WRT_TEST != 'true'
         run: |
           cd ./wrt/
-          make package/libs/libffi/compile V=s -j$(nproc)
+          make package/libs/libffi/compile V=s -j$(nproc) > /tmp/libffi.log 2>&1 || { echo "libffi prebuild failed"; tail -n 60 /tmp/libffi.log; exit 1; }
 
       - name: Compile Firmware
         if: env.WRT_TEST != 'true'
@@ -297,6 +297,8 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           {
             echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "=== libffi prebuild tail ==="
+            tail -n 80 /tmp/libffi.log 2>/dev/null || true
             echo "=== build1 errors ==="
             grep -nE "error:|Error [0-9]|ERROR:|undefined reference|No such file" /tmp/build1.log 2>/dev/null | tail -n 80 || true
             echo "=== build2 errors ==="
