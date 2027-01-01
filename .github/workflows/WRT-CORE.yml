@@ -265,6 +265,9 @@ jobs:
 
           $GITHUB_WORKSPACE/Scripts/Settings.sh
 
+          # python3 3.14 needs libffi headers when building _ctypes
+          sed -i 's/PKG_BUILD_DEPENDS:=bluez/PKG_BUILD_DEPENDS:=bluez libffi/' feeds/packages/lang/python/python3/Makefile
+
           make defconfig -j$(nproc) && make clean -j$(nproc)
 
       - name: Download Packages
