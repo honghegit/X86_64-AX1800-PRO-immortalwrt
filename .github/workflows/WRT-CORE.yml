@@ -277,6 +277,12 @@ jobs:
 
           make download -j$(nproc)
 
+      - name: Prebuild libffi for python3
+        if: env.WRT_TEST != 'true'
+        run: |
+          cd ./wrt/
+          make package/libs/libffi/compile V=s -j$(nproc)
+
       - name: Compile Firmware
         if: env.WRT_TEST != 'true'
         run: |
